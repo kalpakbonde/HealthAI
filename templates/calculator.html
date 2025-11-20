@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Calculators | MediPredict</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        .medical-gradient {
+            background: linear-gradient(135deg, #2563eb 0%, #059669 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .input-glow:focus {
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+    </style>
+</head>
+<body class="font-['Inter'] bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white/90 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 medical-gradient rounded-lg flex items-center justify-center">
+                        <i class="fas fa-heartbeat text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-semibold text-gray-900">MediPredict</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="/dashboard" class="text-gray-600 hover:text-blue-600">Dashboard</a>
+                    <a href="/basic_checkup" class="px-4 py-2 medical-gradient text-white rounded-lg hover:shadow-md">
+                        Start Scan
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-6 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- BMI Calculator -->
+            <div class="glass-panel rounded-2xl shadow-xl p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">
+                    <span class="medical-gradient bg-clip-text text-transparent">BMI Calculator</span>
+                </h2>
+                <form id="bmiForm" action="/bmi" method="post" class="space-y-6">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Weight (kg)</label>
+                        <input type="number" id="weight" name="weight" 
+                               placeholder="Enter weight in kilograms"
+                               min="30" max="300" step="0.1" required
+                               class="w-full px-4 py-3 rounded-lg border border-gray-200 input-glow">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Height (cm)</label>
+                        <input type="number" id="height" name="height" 
+                               placeholder="Enter height in centimeters"
+                               min="100" max="250" required
+                               class="w-full px-4 py-3 rounded-lg border border-gray-200 input-glow">
+                    </div>
+                    <button type="submit" 
+                            class="w-full medical-gradient text-white px-8 py-4 rounded-lg font-semibold hover:shadow-lg transition-all">
+                        Calculate BMI <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </form>
+                <div class="mt-8 text-center space-y-2">
+                    <div class="text-3xl font-bold medical-gradient bg-clip-text text-transparent">
+                        {{bmi}}
+                    </div>
+                    <div class="text-lg text-gray-600 font-medium">{{category_bmi}}</div>
+                </div>
+                <div class="mt-6 text-sm">
+                    <h4 class="font-medium mb-2">Recent BMI Calculations</h4>
+                    {% for calc in recent_bmi %}
+                    <div class="flex justify-between py-1">
+                        <span>{{ calc.value|round(1) }}</span>
+                        <span class="text-gray-500">{{ calc.result }}</span>
+<!-- For BMI -->
+<span class="text-gray-400 text-xs">
+    {{ calc.timestamp|datetimeformat('%d/%m') }}
+</span>                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Pedigree Calculator -->
+            <div class="glass-panel rounded-2xl shadow-xl p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">
+                    <span class="medical-gradient bg-clip-text text-transparent">Diabetes Pedigree</span>
+                </h2>
+                <form action="/calculate_dpf" method="post" class="space-y-6">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Family History</label>
+                        <select name="parent_diabetes" 
+                                class="w-full px-4 py-3 rounded-lg border border-gray-200 input-glow">
+                            <option value="Yes">Parent with Diabetes</option>
+                            <option value="No">No Parent Diabetes</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Sibling History</label>
+                        <select name="sibling_diabetes" 
+                                class="w-full px-4 py-3 rounded-lg border border-gray-200 input-glow">
+                            <option value="Yes">Sibling with Diabetes</option>
+                            <option value="No">No Sibling Diabetes</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Age of Onset</label>
+                        <input type="number" name="age_onset_relative" 
+                               placeholder="Relative's age at diagnosis"
+                               min="1" max="120"
+                               class="w-full px-4 py-3 rounded-lg border border-gray-200 input-glow">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Affected Relatives</label>
+                        <input type="number" name="num_relatives_with_diabetes" 
+                               placeholder="Number of diabetic relatives"
+                               min="0" max="20"
+                               class="w-full px-4 py-3 rounded-lg border border-gray-200 input-glow">
+                    </div>
+                    <button type="submit" 
+                            class="w-full medical-gradient text-white px-8 py-4 rounded-lg font-semibold hover:shadow-lg transition-all">
+                        Calculate Score <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </form>
+                <div class="mt-8 text-center">
+                    <div class="text-3xl font-bold medical-gradient bg-clip-text text-transparent">
+                        {{ dpf_score }}
+                    </div>
+                    <div class="text-sm text-gray-500 mt-2">Diabetes Pedigree Function Score</div>
+                </div>
+                <div class="mt-6 text-sm">
+                    <h4 class="font-medium mb-2">Recent Pedigree Scores</h4>
+                    {% for calc in recent_dpf %}
+                    <div class="flex justify-between py-1">
+                        <span>{{ calc.value|round(2) }}</span>
+                        <span class="text-gray-500">Family Risk</span>
+<!-- For DPF -->
+<span class="text-gray-400 text-xs">
+    {{ calc.timestamp|datetimeformat('%d/%m') }}
+</span>                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

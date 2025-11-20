@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | MediPredict</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .medical-gradient {
+            background: linear-gradient(135deg, #2563eb 0%, #059669 100%);
+        }
+        .metric-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 4px solid #2563eb;
+        }
+        .metric-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .rating-stars {
+            direction: rtl;
+        }
+        .rating-stars input:checked ~ label,
+        .rating-stars label:hover,
+        .rating-stars label:hover ~ label {
+            color: #f59e0b;
+        }
+        .rating-stars input:checked + label {
+            color: #f59e0b;
+        }
+    </style>
+</head>
+<body class="font-['Inter'] bg-gray-50">
+    <!-- Navigation -->
+    <nav class="glass-panel sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-heartbeat text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-semibold text-gray-900">MediPredict</span>
+                </div>
+                <a href="/logout" class="px-4 py-2 medical-gradient text-white rounded-lg hover:shadow-md">
+                    <i class="fas fa-sign-out-alt mr-2"></i>Sign Out
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">
+                Health Dashboard
+                <span class="medical-gradient bg-clip-text text-transparent">for {{ user.name }}</span>
+            </h1>
+            <p class="text-gray-600">Latest medical insights and predictions</p>
+        </div>
+
+        <!-- Statistics & Monitoring -->
+        <h2 class="text-2xl font-bold text-gray-900 mb-6">Statistics & Monitoring</h2>
+        <div class="grid md:grid-cols-3 gap-6 mb-8">
+            <div class="metric-card glass-panel p-6 rounded-xl">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 mb-1">Total Checkups</p>
+                        <p class="text-3xl font-bold text-gray-900">{{ total_checkups }}</p>
+                    </div>
+                    <div class="medical-gradient p-3 rounded-full">
+                        <i class="fas fa-stethoscope text-white text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metric-card glass-panel p-6 rounded-xl">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 mb-1">Active Users</p>
+                        <p class="text-3xl font-bold text-gray-900">{{ monthly_active_users }}</p>
+                    </div>
+                    <div class="medical-gradient p-3 rounded-full">
+                        <i class="fas fa-users text-white text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metric-card glass-panel p-6 rounded-xl">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 mb-1">Avg Checkups/User</p>
+                        <p class="text-3xl font-bold text-gray-900">{{ avg_checkups|round(1) }}</p>
+                    </div>
+                    <div class="medical-gradient p-3 rounded-full">
+                        <i class="fas fa-repeat text-white text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metric-card glass-panel p-6 rounded-xl">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 mb-1">Diabetes Cases</p>
+                        <p class="text-3xl font-bold text-gray-900">{{ diabetes_cases }}</p>
+                    </div>
+                    <div class="medical-gradient p-3 rounded-full">
+                        <i class="fas fa-vial text-white text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metric-card glass-panel p-6 rounded-xl">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 mb-1">Heart Cases</p>
+                        <p class="text-3xl font-bold text-gray-900">{{ heart_cases }}</p>
+                    </div>
+                    <div class="medical-gradient p-3 rounded-full">
+                        <i class="fas fa-heart text-white text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metric-card glass-panel p-6 rounded-xl">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 mb-1">Avg Rating</p>
+                        <p class="text-3xl font-bold text-gray-900">{{ avg_rating|round(1) }}/5</p>
+                    </div>
+                    <div class="medical-gradient p-3 rounded-full">
+                        <i class="fas fa-star text-white text-xl"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="metric-card glass-panel p-6 rounded-xl">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-gray-500 mb-1">Weekly Growth</p>
+                    <p class="text-3xl font-bold text-gray-900">
+                      {{ wow_growth|round(1) }}%
+                    </p>
+                  </div>
+                  <div class="medical-gradient p-3 rounded-full">
+                    <i class="fas fa-chart-line text-white text-xl"></i>
+                  </div>
+                </div>
+              </div>
+</div>
+
+        <!-- Services -->
+        <h2 class="text-2xl font-bold text-gray-900 mb-6">Services</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <a href="/basic_checkup" class="metric-card glass-panel p-6 rounded-xl hover:shadow-lg">
+                    <div class="flex items-center space-x-4">
+                        <div class="medical-gradient p-3 rounded-full">
+                            <i class="fas fa-clipboard-list text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900">Symptom Check</h3>
+                            <p class="text-gray-500">Basic health analysis</p>
+                        </div>
+                    </div>
+                </a>
+    
+                <a href="/heart_diagnosis" class="metric-card glass-panel p-6 rounded-xl hover:shadow-lg">
+                    <div class="flex items-center space-x-4">
+                        <div class="medical-gradient p-3 rounded-full">
+                            <i class="fas fa-heartbeat text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900">Cardiac Scan</h3>
+                            <p class="text-gray-500">Heart health analysis</p>
+                        </div>
+                    </div>
+                </a>
+    
+                <a href="/diabetes_diagnosis" class="metric-card glass-panel p-6 rounded-xl hover:shadow-lg">
+                    <div class="flex items-center space-x-4">
+                        <div class="medical-gradient p-3 rounded-full">
+                            <i class="fas fa-vial text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900">Diabetes Check</h3>
+                            <p class="text-gray-500">Glucose monitoring</p>
+                        </div>
+                    </div>
+                </a>
+    
+                <a href="/calculator" class="metric-card glass-panel p-6 rounded-xl hover:shadow-lg">
+                    <div class="flex items-center space-x-4">
+                        <div class="medical-gradient p-3 rounded-full">
+                            <i class="fas fa-calculator text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900">Health Tools</h3>
+                            <p class="text-gray-500">BMI & calculators</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+        <!-- Main Content Grid -->
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Left Column -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Checkup Trends Chart -->
+                <div class="glass-panel p-6 rounded-xl">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-6">Checkup Trends</h2>
+                    <canvas id="analyticsChart" class="w-full"></canvas>
+                </div>
+
+                <!-- Age Distribution Chart -->
+                <!-- <div class="glass-panel p-6 rounded-xl">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-6">Age Distribution</h2>
+                    <canvas id="ageChart"></canvas>
+                </div> -->
+            </div>
+
+            <!-- Right Column -->
+            <div class="space-y-8">
+                <!-- Live Activity Feed -->
+                <div class="glass-panel p-6 rounded-xl">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-6">Live Activity</h2>
+                    <div id="liveActivityContainer" class="space-y-3">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Common Diagnoses -->
+                <div class="glass-panel p-6 rounded-xl">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-6">Common Diagnoses</h2>
+                    <div class="space-y-4">
+                        {% for disease, count in top_diseases %}
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">{{ disease }}</span>
+                            <span class="font-semibold text-gray-900">{{ count }}</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="medical-gradient h-2 rounded-full" 
+                                 style="width: {{ (count/total_checkups)*100 if total_checkups >0 else 0 }}%"></div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedback Section -->
+        <div class="glass-panel p-6 rounded-xl mt-8">
+            <h2 class="text-xl font-semibold text-gray-900 mb-4">Submit Feedback</h2>
+            <div class="rating-stars mb-4">
+                {% for i in range(5, 0, -1) %}
+                <input type="radio" id="star{{i}}" name="rating" value="{{i}}" class="hidden">
+                <label for="star{{i}}" class="text-2xl cursor-pointer text-gray-300 hover:text-yellow-400">★</label>
+                {% endfor %}
+            </div>
+            <textarea id="feedbackComment" 
+                      class="w-full p-3 border rounded-lg mb-4" 
+                      placeholder="Your comments (optional)"
+                      maxlength="500"></textarea>
+            <button onclick="submitFeedback()" 
+                    class="medical-gradient text-white px-6 py-2 rounded-lg">
+                Submit Feedback
+            </button>
+            <p id="feedbackMessage" class="mt-2 text-sm"></p>
+        </div>
+
+        <!-- Diabetes Stats -->
+        {% if diabetes_stats_img %}
+        <div class="glass-panel p-6 rounded-xl mt-8">
+            <h2 class="text-xl font-semibold text-gray-900 mb-6">Diabetes Insights</h2>
+            <img src="data:image/png;base64,{{ diabetes_stats_img }}" 
+                 alt="Diabetes Analytics" 
+                 class="rounded-xl w-full">
+        </div>
+        {% endif %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Checkup Trends Chart
+        const ctx = document.getElementById('analyticsChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: {{ chart_labels|safe }},
+                datasets: [{
+                    label: 'Daily Checkups',
+                    data: {{ chart_data }},
+                    borderColor: '#2563eb',
+                    backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                    tension: 0.4,
+                    borderWidth: 2,
+                    pointRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { 
+                        grid: { color: 'rgba(0, 0, 0, 0.05)' },
+                        ticks: { color: '#6b7280' },
+                        beginAtZero: true
+                    },
+                    x: { 
+                        grid: { color: 'rgba(0, 0, 0, 0.05)' },
+                        ticks: { color: '#6b7280' }
+                    }
+                }
+            }
+        });
+
+        // Age Distribution Chart
+        new Chart(document.getElementById('ageChart'), {
+            type: 'bar',
+            data: {
+                labels: {{ age_groups|map(attribute='0')|list|safe }},
+                datasets: [{
+                    label: 'Users by Age',
+                    data: {{ age_groups|map(attribute='1')|list|safe }},
+                    backgroundColor: '#2563eb55'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { 
+                        grid: { color: 'rgba(0, 0, 0, 0.05)' },
+                        ticks: { color: '#6b7280' },
+                        beginAtZero: true
+                    },
+                    x: { 
+                        grid: { color: 'rgba(0, 0, 0, 0.05)' },
+                        ticks: { color: '#6b7280' }
+                    }
+                }
+            }
+        });
+
+        // Live Activity Updater
+        function updateLiveActivity() {
+            fetch('/api/live_activity')
+                .then(response => response.json())
+                .then(data => {
+                    const container = document.getElementById('liveActivityContainer');
+                    container.innerHTML = data.map(item => `
+                        <div class="metric-card glass-panel p-4 mb-3">
+                            <div class="flex justify-between">
+                                <span>${item.user}</span>
+                                <span class="text-gray-500">${item.time}</span>
+                            </div>
+                            <div class="text-sm">Completed ${item.disease} check</div>
+                        </div>
+                    `).join('');
+                });
+        }
+        setInterval(updateLiveActivity, 5000);
+
+        // Feedback Submission
+        function submitFeedback() {
+            const rating = document.querySelector('input[name="rating"]:checked')?.value;
+            const comment = document.getElementById('feedbackComment').value;
+            const messageEl = document.getElementById('feedbackMessage');
+
+            if (!rating) {
+                messageEl.textContent = "Please select a rating!";
+                messageEl.className = "text-red-600";
+                return;
+            }
+
+            fetch('/api/feedback', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: JSON.stringify({
+                    rating: parseInt(rating),
+                    comment: comment
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    messageEl.textContent = "Error: " + data.error;
+                    messageEl.className = "text-red-600";
+                } else {
+                    messageEl.textContent = "✓ Feedback submitted successfully!";
+                    messageEl.className = "text-green-600";
+                    // Reset form
+                    document.querySelectorAll('input[name="rating"]').forEach(radio => radio.checked = false);
+                    document.getElementById('feedbackComment').value = '';
+                }
+            })
+            .catch(error => {
+                messageEl.textContent = "Network error: " + error.message;
+                messageEl.className = "text-red-600";
+            });
+        }
+
+        // Initial data load
+        updateLiveActivity();
+    </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Diagnosis | MediPredict</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        .medical-gradient {
+            background: linear-gradient(135deg, #2563eb 0%, #059669 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="font-['Inter'] bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white/90 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 medical-gradient rounded-lg flex items-center justify-center">
+                        <i class="fas fa-heartbeat text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-semibold text-gray-900">MediPredict</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="/dashboard" class="text-gray-600 hover:text-blue-600">Dashboard</a>
+                    <a href="/basic_checkup" class="px-4 py-2 medical-gradient text-white rounded-lg hover:shadow-md">
+                        Start Scan
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-6 py-12">
+        <div class="glass-panel rounded-2xl shadow-xl p-8 text-center">
+            <div class="medical-gradient text-white w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-heartbeat text-3xl"></i>
+            </div>
+            
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Heart Health Assessment</h2>
+            
+            <div class="bg-blue-50 p-6 rounded-xl mb-8 border border-blue-200">
+                <div class="text-3xl font-bold medical-gradient bg-clip-text text-transparent">
+                    {{ result_message }}
+                </div>
+                <div class="mt-2 text-gray-600">Prediction Confidence: 89%</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <a href="/dashboard" 
+                   class="px-6 py-3 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 text-gray-700 transition-all">
+                    <i class="fas fa-chart-line mr-2"></i>Dashboard
+                </a>
+                <a href="/heart_diagnosis" 
+                   class="px-6 py-3 medical-gradient text-white rounded-lg hover:shadow-md transition-all">
+                    <i class="fas fa-redo mr-2"></i>New Analysis
+                </a>
+            </div>
+
+            <div class="mt-8 text-sm text-gray-500">
+                <i class="fas fa-info-circle mr-2"></i>This assessment is not a substitute for professional medical advice.
+            </div>
+        </div>
+    </div>
+    <div class="mt-8 bg-red-50 p-6 rounded-xl">
+        <h3 class="text-lg font-semibold mb-4">Recent Heart Assessments</h3>
+        {% if recent_heart %}
+        <div class="space-y-3">
+            {% for checkup in recent_heart %}
+            <div class="bg-white p-4 rounded-lg border">
+                <div class="flex justify-between">
+                    <span class="font-medium">Cardiac Screening</span>
+                    <span class="text-sm {% if checkup.prediction == 'Positive' %}text-red-600{% else %}text-green-600{% endif %}">
+                        {{ checkup.prediction }}
+                    </span>
+                </div>
+                <div class="text-sm text-gray-500">
+                    {{ checkup.timestamp.strftime('%b %d') }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

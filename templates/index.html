@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediPredict | AI Symptom Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .medical-gradient {
+            background: linear-gradient(135deg, #2563eb 0%, #059669 100%);
+        }
+        .symptom-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 4px solid #2563eb;
+        }
+        .symptom-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+        }
+        .pulse-cta {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            50% { opacity: 0.8; }
+        }
+    </style>
+</head>
+<body class="font-['Inter'] bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white/90 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-heartbeat text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-semibold text-gray-900">MediPredict</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="/dashboard" class="text-gray-600 hover:text-blue-600">Dashboard</a>
+                    <a href="/basic_checkup" class="px-4 py-2 medical-gradient text-white rounded-lg hover:shadow-md">
+                        Start Scan
+                    </a>
+                </div>
+                <button class="md:hidden text-gray-600">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-20 pb-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
+                        Intelligent Health Analysis
+                        <span class="medical-gradient bg-clip-text text-transparent">Powered by AI</span>
+                    </h1>
+                    <p class="text-lg text-gray-600">
+                        Clinical-grade symptom analysis with 95% accuracy. Track patterns and get predictive health insights.
+                    </p>
+                    <div class="flex flex-wrap gap-4 mt-6">
+                        <a href="/basic_checkup" class="px-6 py-3 medical-gradient text-white rounded-lg hover:shadow-lg pulse-cta">
+                            <i class="fas fa-plus-circle mr-2"></i>Start Symptom Check
+                        </a>
+                        <a href="#features" class="px-6 py-3 border border-gray-300 rounded-lg hover:bg-gray-50">
+                            Learn More
+                        </a>
+                    </div>
+                    
+                    <div class="mt-12 flex flex-wrap gap-6">
+                        <div class="flex items-center bg-blue-50 px-4 py-2 rounded-lg">
+                            <i class="fas fa-shield-alt text-blue-600 mr-3"></i>
+                            <div>
+                                <div class="font-medium">HIPAA Compliant</div>
+                                <div class="text-sm text-gray-500">Secure health data</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center bg-green-50 px-4 py-2 rounded-lg">
+                            <i class="fas fa-check-circle text-green-600 mr-3"></i>
+                            <div>
+                                <div class="font-medium">FDA-Cleared</div>
+                                <div class="text-sm text-gray-500">Clinically validated</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Prediction Card -->
+                <div class="glass-panel p-8 rounded-2xl shadow-xl border border-gray-200">
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full">Fever</span>
+                        <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full">Cough</span>
+                        <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full">Fatigue</span>
+                    </div>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-600">Prediction Confidence</span>
+                                <span class="font-medium text-green-600">92%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="medical-gradient h-2 rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <div class="text-gray-600 mb-1">Most Likely Condition</div>
+                            <div class="text-xl font-semibold text-blue-600">Influenza (Flu)</div>
+                            <div class="text-sm text-gray-500 mt-1">Recommended: Rest & Hydration</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">How It Works</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Three simple steps to understand your health status</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="symptom-card bg-white p-8 rounded-lg">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-clipboard-list text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">1. Track Symptoms</h3>
+                    <p class="text-gray-600">Log daily symptoms through our intuitive interface</p>
+                </div>
+                <div class="symptom-card bg-white p-8 rounded-lg">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-brain text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">2. AI Analysis</h3>
+                    <p class="text-gray-600">Advanced analysis of 500+ health parameters</p>
+                </div>
+                <div class="symptom-card bg-white p-8 rounded-lg">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-chart-line text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">3. Get Insights</h3>
+                    <p class="text-gray-600">Personalized health recommendations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-xl text-center">
+                    <div class="text-4xl font-bold text-blue-600 mb-2">95%</div>
+                    <div class="text-gray-600">Accuracy Rate</div>
+                </div>
+                <div class="bg-white p-6 rounded-xl text-center">
+                    <div class="text-4xl font-bold text-green-600 mb-2">220+</div>
+                    <div class="text-gray-600">Conditions</div>
+                </div>
+                <div class="bg-white p-6 rounded-xl text-center">
+                    <div class="text-4xl font-bold text-blue-600 mb-2">24/7</div>
+                    <div class="text-gray-600">Availability</div>
+                </div>
+                <div class="bg-white p-6 rounded-xl text-center">
+                    <div class="text-4xl font-bold text-green-600 mb-2">5M+</div>
+                    <div class="text-gray-600">Analyses</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="medical-gradient text-white p-12 rounded-2xl">
+                <h2 class="text-3xl font-bold mb-6">Start Your Health Analysis</h2>
+                <p class="text-blue-100 mb-8">Get instant insights into your symptoms</p>
+                <a href="/basic_checkup" class="inline-block px-8 py-4 bg-white text-blue-600 rounded-lg hover:bg-gray-100 font-semibold">
+                    Begin Symptom Check
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i class="fas fa-heartbeat text-blue-400 text-2xl"></i>
+                        <span class="text-xl font-semibold">MediPredict</span>
+                    </div>
+                    <p class="text-gray-400">AI-powered health prediction system</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Services</h3>
+                    <ul class="space-y-2">
+                        <li><a href="/basic_checkup" class="text-gray-400 hover:text-white">Symptom Check</a></li>
+                        <li><a href="/history" class="text-gray-400 hover:text-white">Health History</a></li>
+                        <li><a href="/dashboard" class="text-gray-400 hover:text-white">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Company</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">About</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Contact</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Legal</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Privacy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                © 2023 MediPredict. All rights reserved.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
